@@ -10,6 +10,7 @@ import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.servlet.ModelAndView;
+import com.exception.InvalidSurveyException;
 import com.model.Survey;
 import com.service.SurveyService;
 
@@ -31,13 +32,14 @@ public class SurveyController {
 
 	// invoke the service class - submitSurvey method.
 	@RequestMapping(value = "/showPage", method = RequestMethod.POST)
-	public String submitSurvey(@ModelAttribute("survey") @Valid Survey survey, BindingResult result, ModelMap model) {
-		if (result.hasErrors()) {
-			return "showPage";
+	public String submitSurvey(@ModelAttribute("survey") @Valid Survey survey, BindingResult result, ModelMap model)
+			throws InvalidSurveyException {
+		String view = "showPage";
+		if (!result.hasErrors()) {
+			boolean status = service.submitSurvey(survey);
+			model.addAttribute("status", status);
 		}
-		boolean status = service.submitSurvey(survey);
-		model.addAttribute("status", status);
-		return "showPage";
+		return view;
 	}
 
 	// invoke the service class - viewReport method.
