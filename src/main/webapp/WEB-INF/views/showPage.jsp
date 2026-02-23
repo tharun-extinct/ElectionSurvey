@@ -62,7 +62,7 @@ color:red;
 <a href="/showPage?language=en">English</a>|<a href="/showPage?language=de">German</a>|<a href="/showPage?language=fr">French</a></align>
 <!--  Design the page as per the requirements-->
 <h1><center>Election Survey</center></h1>
-<form:form >
+<form:form modelAttribute="survey" action="showPage" method="POST">
 <div class="row">
   <div class="column1">
 <table>
@@ -75,18 +75,37 @@ color:red;
 <table style="margin: 0px auto; margin-left: auto; margin-right:auto">
 		               
          
-         
-         
-         <!--  fill the code -->
-         
-         
-         
+         <tr>
+           <td><spring:message code="label.name"/></td>
+           <td><form:input path="name"/></td>
+           <td><form:errors path="name" cssStyle="color:red"/></td>
+         </tr>
+         <tr>
+           <td><spring:message code="label.emailId"/></td>
+           <td><form:input path="emailId"/></td>
+           <td><form:errors path="emailId" cssStyle="color:red"/></td>
+         </tr>
+         <tr>
+           <td><spring:message code="label.ratingForBKJ"/></td>
+           <td><form:input path="ratingForBKJ"/></td>
+         </tr>
+         <tr>
+           <td><spring:message code="label.ratingForCFG"/></td>
+           <td><form:input path="ratingForCFG"/></td>
+         </tr>
+         <tr>
+           <td><spring:message code="label.ratingForOthers"/></td>
+           <td><form:input path="ratingForOthers"/></td>
+         </tr>
+         <tr>
+           <td colspan="2"><input type="submit" value="Submit Survey"/></td>
+         </tr>
 		 	
 	</table> 
 	</div>
 	</div>
 	<center>
-	<div id="message">  </div></center>
+	<div id="message">${status == true ? "Survey Submitted Successfully" : ""}</div></center>
 </form:form>
 
 

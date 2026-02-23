@@ -1,11 +1,13 @@
 package com.controller;
 
+import java.util.Locale;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.web.servlet.LocaleResolver;
 import org.springframework.web.servlet.config.annotation.InterceptorRegistry;
 import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 import org.springframework.web.servlet.i18n.LocaleChangeInterceptor;
+import org.springframework.web.servlet.i18n.SessionLocaleResolver;
 
 @Configuration
 public class InternationalizationConfig implements WebMvcConfigurer {
@@ -15,23 +17,23 @@ public class InternationalizationConfig implements WebMvcConfigurer {
 
 	@Bean
 	public LocaleResolver localeResolver() {
-
-		// fill the code
-		return null;
+		SessionLocaleResolver slr = new SessionLocaleResolver();
+		slr.setDefaultLocale(Locale.ENGLISH);
+		return slr;
 	}
 
 	// Create LocaleChangeInterceptor object and set the parameter name as
 	// language and return the localeChangeInterceptor
 	@Bean
 	public LocaleChangeInterceptor localeChangeInterceptor() {
-		// fill the code
-		return null;
-
+		LocaleChangeInterceptor lci = new LocaleChangeInterceptor();
+		lci.setParamName("language");
+		return lci;
 	}
 
 	// register the LocaleChangeInterceptor
 	@Override
 	public void addInterceptors(InterceptorRegistry registry) {
-		// fill the code
+		registry.addInterceptor(localeChangeInterceptor());
 	}
 }

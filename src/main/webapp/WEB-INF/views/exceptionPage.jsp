@@ -7,10 +7,7 @@
 
 		<h3>
 				
-				
-			<!-- fill the code -->
-			
-			
+				<center><c:out value="${exception}"/></center>
 			
 		</h3>
 		<div>

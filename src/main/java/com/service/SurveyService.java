@@ -1,21 +1,23 @@
 package com.service;
 
 import java.util.ArrayList;
+import org.springframework.stereotype.Service;
 import com.model.Survey;
 
-//use appropriate annotation to configure SurveyService as a Service
+@Service
 public class SurveyService {
 	private ArrayList<Survey> surveyList = new ArrayList<Survey>();
 
 	// add survey object into the surveyList
 	public boolean submitSurvey(Survey survey) {
-
-		// fill the code
-		return false;
+		surveyList.add(survey);
+		return true;
 	}
 
 	public Survey viewReport() {
-		// fill the code
+		if (surveyList != null && !surveyList.isEmpty()) {
+			return surveyList.get(surveyList.size() - 1);
+		}
 		return null;
 	}
 

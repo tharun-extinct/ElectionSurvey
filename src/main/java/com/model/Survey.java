@@ -1,10 +1,14 @@
 package com.model;
 
-//USe appropriate annotation
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.NotEmpty;
+
 public class Survey {
-	// fill the code
+	@NotEmpty(message = "{error.name}")
 	private String name;
-//fill the code
+
+	@NotEmpty(message = "{error.emailId.notempty}")
+	@Email(message = "{error.emailId.valid}")
 	private String emailId;
 	private float ratingForBKJ;
 	private float ratingForCFG;
